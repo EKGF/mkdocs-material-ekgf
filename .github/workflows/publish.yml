@@ -52,7 +52,7 @@ jobs:
 
       - name: Store distribution packages
         if: steps.check_version.outputs.new_version == 'true'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: python-package-distributions
           path: dist/
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Download distribution packages
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: python-package-distributions
           path: dist/
@@ -82,7 +82,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
 
       - name: Create GitHub Release and Tag
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.build.outputs.tag }}
           name: Release ${{ needs.build.outputs.tag }}
